@@ -7,7 +7,7 @@
 # avec des exemples réels et des explications détaillées.
 #
 # Usage: ./demo-crackage.sh
-# Auteur: Miicha333l - Expert en cybersécurité
+# Auteur: Miicha333l
 # =============================================================================
 
 # Couleurs pour l'affichage
