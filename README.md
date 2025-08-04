@@ -6,7 +6,7 @@
 
 ## 📸 Aperçu du projet
 
-![Crackage de Hash - Démonstration](Capture.png)
+![Crackage de Hash - Démonstration](Capture.PNG)
 *Démonstration du crackage automatisé avec succès sur différents types de hash*
 
 ## 📋 Table des matières
