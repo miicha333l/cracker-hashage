@@ -1,0 +1,51 @@
+# Niveau 2 - Solutions de hash
+
+## Hash #6 - SHA-256
+```
+Hash: F09EDCB1FCEFC6DFB23DC3505A882655FF77375ED8AA2D1C13F640FCCC2D0C85
+Type: SHA-256 (mode 1400)
+Mot de passe: paule
+Temps: <1 seconde
+Position rockyou: ~0.57%
+Commande: hashcat -m 1400 -a 0 hash6.txt rockyou.txt
+```
+
+## Hash #7 - NTLM
+```
+Hash: 1DFECA0C002AE40B8619ECF94819CC1B
+Type: NTLM (mode 1000)
+Mot de passe: n63umy8lkf4i
+Temps: 2 secondes
+Position rockyou: ~36.55%
+Note: MD5 échoué, NTLM réussi
+Commandes:
+  hashcat -m 0 -a 0 hash7.txt rockyou.txt    # Échec
+  hashcat -m 1000 -a 0 hash7.txt rockyou.txt # Succès
+```
+
+## Hash #8 - SHA-512 crypt
+```
+Hash: $6$aReallyHardSalt$6WKUTqzq.UQQmrm0p/T7MPpMbGNnzXPMAXi4bJMl9be.cfi3/qxIf.hsGpS41BqMhSrHVXgMpdjS6xeKZAs02.
+Type: SHA-512 crypt (mode 1800)
+Mot de passe: waka99
+Temps: Variable
+Méthode: wordlist top1000
+Commandes:
+  head -1000 rockyou.txt > top1000.txt
+  hashcat -m 1800 -a 0 hash8.txt top1000.txt
+```
+
+## Hash #9 - SHA-1 avec salt
+```
+Hash: e5d8870e5bdd26602cab8dbe07a942c8669e56d6
+Type: SHA-1 avec salt (mode 160)
+Mot de passe: 481616481616
+Temps: Variable
+Format requis: hash:salt
+Note: Mode 100 (SHA-1 simple) échoué
+Commandes:
+  hashcat -m 100 -a 0 hash9.txt rockyou.txt  # Échec
+  # Format avec salt requis
+  echo "hash:salt" > hash9_salted.txt
+  hashcat -m 160 -a 0 hash9_salted.txt rockyou.txt # Succès
+```
